@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script>
+    function opentab(tabname){
+        let tablinks=document.getElementsByClassName("tab-links");
+        let tabcontents=document.getElementsByClassName("tab-contents");
+        for(tablink of tablinks){
+            tablink.classList.remove("active-link");
+        }
+        for(tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+        }
+        event.currentTarget.classList.add("active-link");
+        document.getElementById(tabname).classList.add("active-tab");
+    }
+</script>
+</head>
+<style>
+      *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-color: rgb(0, 0, 33);
+            color: white;
+            font-family:'Poppins',sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        #about{
+            padding: 80px ;
+        }
+        .row{
+            display: flex;
+            text-wrap:wrap;
+            justify-content: space-between;
+        }
+        .about-col-1{
+            flex-basis: 35%;
+        }
+        .about-me{
+            font-size: 18px;
+            color: rgb(255, 255, 255);
+            margin: 20px 0;
+            text-align: justify;
+        }
+        .about-col-2{
+            flex-basis: 60%;
+        }
+         .subtitle{
+            font-size: 40px;
+            padding-top: 0px;
+            margin-top:1px   ;
+            display: inline;
+
+        }
+        .tab-titles{
+            display: flex;
+            margin: 20px 0 40px;
+        }
+        .tab-links{
+            margin-right: 40px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            position:relative;
+        }
+        .tab-links::after{
+            content: '';
+            height: 3px;
+            width: 0%;
+            background: rgb(208, 10, 49);
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            transition: 0.5s;
+        }
+        .tab-links.active-link::after{
+            width: 100%;
+        }
+        .tab-contents ul li{
+            margin-bottom: 10px 0;
+            list-style: none;
+        }
+        .tab-contents ul li span{
+            font-size: 14px;
+            color:rgba(243, 2, 2, 0.985);
+        }
+        .tab-contents{
+            display: none;
+        }
+        .tab-contents.active-tab{
+            display: block;
+        }
+</style>
+<body>
+    <div id="about" >
+            <div class="container">
+                <div class="row">
+                        <div class="about-col-1">
+                            <img src="port.png.png"alt="",size="100px" width="400px",padding="100px 100px",margin-top="200px">
+                        </div>
+                        <div class="about-col-2">
+                            <h1 subtitle="about">About me</h1>
+                            <br/>
+                            <p>
+
+                                I am Prcheta Betal,a web developer,grphics designer and I am currently studying Engineering . I love to design and make new things that can be useful to others.
+                                Althouth I am an ECE enginner but I am very passionate about website development.
+                                Pproficiency in languages like Javascript,Python,C and a frontend developer.
+                                My ability  is to create responsive, intuitive, and visually appealing user interfaces using HTML, CSS, and modern CSS frameworks.
+                                I also know UI-UX designing using Figma.
+                                My goal is to make many different,websites and AI to help the growing processs of technology.</p>
+                            <div class="tab-titles">
+                            <p class="tab-links active-link"onclick="opentab('skills')">Skills</p>
+                            <p class="tab-links"onclick="opentab('Experience')">Experience</p>
+                            <p class="tab-links"onclick="opentab('Educatiion')">Education</p>
+                            </div>
+                            <div class="tab-contents active-tab"id="skills">
+                                <ul>
+                                    <li><span>UI-UX</span><br>Designing web/app interfaces</li>
+                                     <li><span>Web Developement</span><br>Web App Developement</li>
+                                    <li><span>App Developement</span><br>Building Android/iOS Apps</li>
+                                </ul>
+                            </div>
+                            <div class="tab-contents"id="Experience">
+                                <ul>
+                                    <li><span>2024-SIH Hackathon</span><br>participate as a student</li>
+                                     <li><span>Syntaxical 2.0</span><br>a college competition finalist among 430 teams</li>
+                                    <li><span>Certified Python learner</span><br>completed a course and get the certificate afer qualifying examination</li>
+                                </ul>
+                            </div>
+                            <div class="tab-contents"id="Educatiion">
+                                <ul>
+                                    <li><span>2022</span><br>Higher Secondary</li>
+                                     <li><span>2020</span><br>Secondary with 95%</li>
+                                    <li><span>2024</span><br>Batchelor of Technology</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</body>
+</html>

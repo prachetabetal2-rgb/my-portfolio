@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PORTFOLIO</title>
+    0
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-color: rgb(0, 0, 33);
+            color: white;
+            font-family:'Poppins',sans-serif;
+        }
+        nav{
+            display: flex;
+            justify-content:space-around;
+            align-items: center;
+            height: 80px;
+            background-color: rgb(18, 18, 62);
+            text-decoration: none;
+        }
+        nav ul{
+            display:flex;
+            justify-content: center;
+            color:aliceblue;
+            text-decoration: none;
+
+        }
+        button{
+            background-color: rgb(18, 18, 62);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 10px 15px;
+        }
+         button:hover{
+            color:aquamarine;
+        }
+        nav ul li{
+            list-style: none;
+            margin: 0 23px;
+
+        }
+         ul a{
+            text-decoration: none;
+            color: white;
+        }
+         ul a:hover{
+            color:aquamarine;
+        }
+        .left{
+            font-size: 1.5rem;
+        }
+        .firstsection{
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 1px;
+            align-items: center;
+        }
+        .firstsection>div{
+            width: 30%;
+            margin: 20px;
+        }
+        .leftsection{
+            font-size:  2.3rem;
+
+        }
+        .rightsection img{
+            width: 100%;
+        }
+        #element{
+            color:aquamarine;
+            font-weight: 600;
+            font-size: 2.3rem;
+        }
+        .secondsection{
+            max-width: 80%;
+            margin:auto
+        }
+        main hr{
+            border: 30px;;
+            height: 1.2px;
+            background:rgb(174, 13, 110);
+            margin: 60px 84px;
+            opacity: 100%;
+    
+        }
+        #about{
+            padding: 80px ;
+        }
+        .row{
+            display: flex;
+            text-wrap:wrap;
+            justify-content: space-between;
+        }
+        .about-col-1{
+            flex-basis: 35%;
+        }
+        .about-me{
+            font-size: 18px;
+            color: rgb(255, 255, 255);
+            margin: 20px 0;
+            text-align: justify;
+        }
+        .about-col-2{
+            flex-basis: 60%;
+        }
+        .subtitle{
+            font-size: 40px;
+            padding-top: 0px;
+            margin-top:1px   ;
+            display: inline;
+
+        }
+        .tab-titles{
+            display: flex;
+            margin: 20px 0 40px;
+        }
+        .tab-links{
+            margin-right: 40px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            position:relative;
+        }
+        .tab-links::after{
+            content: '';
+            height: 3px;
+            width: 0%;
+            background: rgb(208, 10, 49);
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            transition: 0.5s;
+        }
+        .tab-links.active-link::after{
+            width: 100%;
+        }
+        .tab-contents ul li{
+            margin-bottom: 10px 0;
+            list-style: none;
+        }
+        .tab-contents ul li span{
+            font-size: 14px;
+            color:rgba(243, 2, 2, 0.985);
+        }
+        .tab-contents{
+            display: none;
+        }
+        .tab-contents.active-tab{
+            display: block;
+        }
+        .subtitle{
+            font-size: 2.5rem;
+            margin:50px 50px;
+        }
+        #Services{
+            padding: 30px 0;
+            margin:50px 50px;
+        }
+        .service-list{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            grid-gap: 30px;
+            margin-top: 50px;
+        }
+        .service-list div{
+            background: rgb(61, 35, 52);
+            padding: 40px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 300;
+            margin: 50px 20px;
+        }
+        .service-list div i{
+            font-size: 30px;
+            color: rgb(245, 249, 249);
+        }
+        .service-list div h2{
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: inline;
+        }
+        .service-list div:hover{
+            background:rgb(3, 114, 120);
+            color: white;
+            transform: scale(1.05);
+            transition: 0.5s;
+            transform: 0.5S;
+        }
+        #Portfolio{
+            padding: 30px 0;
+        }
+        .Work-list{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            grid-gap: 30px;
+            margin-top: 50px;
+        }
+        .work{
+            
+            padding: 20px;
+            border-radius: 10px;
+            position: relative ;
+            overflow: hidden;   
+        }
+        .work img{
+    
+            border-radius: 10px;
+            display: block ;
+            transition:transform 1.5s;
+            
+
+        }
+        .layer{
+            size:200px;
+            height:0px;
+            width: 400px;
+            background:linear-gradient(rgba(0,0,0,4),#88076cfc);
+            position: absolute;
+            border-radius : .10px;
+            left:0;
+            bottom:0;
+            overflow:hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0px 3px;
+            font-size: 14px;
+        
+        }
+        .layer h3{
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .layer a{
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            background-color:#022634f8;      
+          }
+          .work:hover img{
+            transform: scale(1.2);
+        }
+        .work:hover .layer{
+            height: 100%;
+            transition: 0.5s;
+        }
+        .btn{
+            display:block;
+            margin:5px auto;
+            width:fit-content;
+            border: 1px solid #a20909f8;
+            padding:14px 50px;
+            border-radius: 6px;
+            text-decoration: none;
+            color:whitesmoke;
+            transition: background0.5s;
+        }
+        .btn:hover{
+            background: #ff004f;
+
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class ="left">My Portfolio</div>
+            <div class ="right"></div>
+            <ul>
+                <button id="HOME BUTTON">Home</button>
+                <button id="aboutMeButton">About Me</button>
+                <button id="servicebutton">Services</button>
+                <button id="Project button">Projects</button>
+                <button id="contactbutton">Contact me</button>
+            </ul>
+        </nav>
+    </header>   
+    <main>
+        <section class="firstsection">
+            <div class="leftsection">
+                <div>Hello, I am <span style="color:rgba(255, 0, 34, 0.868) ;">Pracheta.</span><br></div>
+                <div>I am a  passionate </div>
+                <div id="element"></div>
+            </div>
+            <div class="rightsection">
+            <img src="porfolio.png" alt="">   
+            </div>
+        </section>
+        <hr>
+        <div id="about" >
+            <div class="container">
+                <div class="row">
+                        <div class="about-col-1">
+                            <img src="port.png.png"alt="",size="100px" width="400px",padding="100px 100px",margin-top="200px">
+                        </div>
+                        <div class="about-col-2">
+                            <h1 subtitle="about">About me</h1>
+                            <br/>
+                            <p>
+
+                                I am Prcheta Betal,a web developer,grphics designer and I am currently studying Engineering . I love to design and make new things that can be useful to others.
+                                Althouth I am an ECE enginner but I am very passionate about website development.
+                                Pproficiency in languages like Javascript,Python,C and a frontend developer.
+                                My ability  is to create responsive, intuitive, and visually appealing user interfaces using HTML, CSS, and modern CSS frameworks.
+                                I also know UI-UX designing using Figma.
+                                My goal is to make many different,websites and AI to help the growing processs of technology.</p>
+                            <div class="tab-titles">
+                            <p class="tab-links active-link"onclick="opentab('skills')">Skills</p>
+                            <p class="tab-links"onclick="opentab('Experience')">Experience</p>
+                            <p class="tab-links"onclick="opentab('Educatiion')">Education</p>
+                            </div>
+                            <div class="tab-contents active-tab"id="skills">
+                                <ul>
+                                    <li><span>UI-UX</span><br>Designing web/app interfaces</li>
+                                     <li><span>Web Developement</span><br>Web App Developement</li>
+                                    <li><span>App Developement</span><br>Building Android/iOS Apps</li>
+                                </ul>
+                            </div>
+                            <div class="tab-contents"id="Experience">
+                                <ul>
+                                    <li><span>2024-SIH Hackathon</span><br>participate as a student</li>
+                                     <li><span>Syntaxical 2.0</span><br>a college competition finalist among 430 teams</li>
+                                    <li><span>Certified Python learner</span><br>completed a course and get the certificate afer qualifying examination</li>
+                                </ul>
+                            </div>
+                            <div class="tab-contents"id="Educatiion">
+                                <ul>
+                                    <li><span>2022</span><br>Higher Secondary</li>
+                                     <li><span>2020</span><br>Secondary with 95%</li>
+                                    <li><span>2024</span><br>Batchelor of Technology</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="Services">
+                <div class="container">
+                    <h1 class="subtitle"> My  Services</h1>
+                    <div class="service-list"> 
+                        <div>
+                            <i class="fa fa-bars"></i>
+                            <br/>
+                            <h2>Web Development</h2>
+                            <p>Creating responsive and user-friendly websites using HTML, CSS, and JavaScript.</p>
+                            <a href="#">Read More</a>
+                            
+                        </div>
+                        <div>
+                            <i class="fa fa-arrow-right"></i>
+                            <br/>
+                            <h2>Graphics Design</h2>
+                            <p>Designing visually appealing graphics for websites, social media, and marketing materials.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                        <div>
+                            <i class="fa fa-file"></i>
+                            <br/>
+                            <h2>UI/UX Design</h2>
+                            <p>Designing intuitive and engaging user interfaces for web and mobile applications.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    <div id="Portfolio">
+        <div class="container">
+            <h1 class="subtitle">My Work</h1>
+            <div class="Work-list">
+                <div class="work">
+                    <img src="img1.png" alt="",size="200px" width="350px">
+                    <div class="layer">
+                        <h3>E-commerce Website</h3>
+                        <br/>
+                        <p>A fully functional e-commerce website with product listings, shopping cart, and payment integration,where businesses sell products and services directly to consumers or other businesses over the internet, functioning like a physical store and available 24/7 from anywhere. </p>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="img2.png" alt="",size="200px" width="350px">
+                    <div class="layer">
+                        <h3>Design Frontpage of Website</h3>
+                        <br/>
+                        <P>Designed the web page(front) page for a working webite with the help of Figma,using auto layout , grid,and also there are prototypes of different type of projects.</P>
+                        <br/>
+                        <a href="https://www.figma.com/design/lxbdkBwkQvvJGQrC6CL2wr/Untitled?node-id=16-2&t=5w6OHlxnYZ9uIKpG-1">link for Designing</a>
+                    </div> 
+                </div>
+            <div class="work">
+                <img src="img3.png" alt="",size="200px" width="350px">
+                <div class="layer">
+                        <h3>Normal Gaming Platform</h3>
+                        <br/>
+                        <P>Developed a gaming platform using HTML,CSS and JavaScript where users can play different types of games like Tic Tac Toe,Snake Game etc.</P>
+            </div>
+            </div>
+        </div>
+        <div>
+             <a href="#" class="btn">See More</a>
+        </div>
+    </div>
+    <div id="contact">
+        
+    </div>
+            
+    </main> 
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const aboutMeButton = document.getElementById('aboutMeButton');
+    const aboutMeSection = document.getElementById('about');
+
+    if (aboutMeButton && aboutMeSection) {
+        aboutMeButton.addEventListener('click', function() {
+            aboutMeSection.scrollIntoView({
+                behavior: 'smooth' // Optional: for smooth scrolling
+            });
+        });
+    }
+});
+    document.addEventListener('DOMContentLoaded', function() {
+    const servicebutton = document.getElementById('servicebutton');
+    const aboutMeSection = document.getElementById('Services');
+
+    if (servicebutton && aboutMeSection) {
+        servicebutton.addEventListener('click', function() {
+            aboutMeSection.scrollIntoView({
+                behavior: 'smooth' // Optional: for smooth scrolling
+            });
+        });
+    }
+});
+document.addEventListener('DOMContentLoaded', function() {
+    const aboutMeButton = document.getElementById('Project button');
+    const aboutMeSection = document.getElementById('Portfolio');
+
+    if (aboutMeButton && aboutMeSection) {
+        aboutMeButton.addEventListener('click', function() {
+            aboutMeSection.scrollIntoView({
+                behavior: 'smooth' // Optional: for smooth scrolling
+            });
+        });
+    }
+});
+           
+    </script>
+    <script>
+    var typed = new Typed('#element', {
+      strings: ['Web Developer', 'Graphics Designer', 'Web Designer'],
+      typeSpeed: 50,
+    });
+  </script>
+  <script>
+    var tablinks=document.getElementsByClassName("tab-links");
+    var tabcontents=document.getElementsByClassName("tab-contents");
+    function opentab(tabname){
+        for(tablink of tablinks){
+            tablink.classList.remove("active-link");
+        }
+        for(tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+        }
+        event.currentTarget.classList.add("active-link");
+        document.getElementById(tabname).classList.add("active-tab");
+    }
+  </script>
+</body>
+</html>
